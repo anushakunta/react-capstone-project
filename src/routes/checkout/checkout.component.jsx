@@ -1,12 +1,19 @@
+import { useSelector } from 'react-redux';
+
+import { selectCartItems, selectCartTotal } from '../../store/cart/cart.selector.js';
+
 import {CheckoutContainer,CheckoutHeader,Total,HeaderBlock} from './checkout.styles';
-import { useContext } from 'react';
-import { CartContext } from '../../context/cart.context';
+
+//import { useContext } from 'react';
+//import { CartContext } from '../../context/cart.context';
 
 import CheckoutItem from '../../components/checkout-item/checkout-item.component';
 
 
 const Checkout = () => {
-    const {cartItems, addItemToCart, removeItemToCart, removeItemFromCart,cartTotal} = useContext(CartContext);
+    //const {cartItems, addItemToCart, removeItemToCart, removeItemFromCart,cartTotal} = useContext(CartContext);
+    const cartItems = useSelector(selectCartItems);
+    const cartTotal = useSelector(selectCartTotal); 
     return( 
         <CheckoutContainer>
             <CheckoutHeader>

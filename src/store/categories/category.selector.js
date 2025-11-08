@@ -16,6 +16,11 @@ export const selectCategoriesMap = createSelector(
     }, {})
 )
 
+export const selectCategoriesIsLoading = createSelector(
+    [selectCategoryReducer],
+    (categorySlice) => categorySlice.isLoading
+)
+
 // (state) => {
 //     return state.categories.categories.reduce((acc, category) => {
 //         const { title, items } = category
